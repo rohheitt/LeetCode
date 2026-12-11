@@ -1,17 +1,16 @@
 class Solution {
     public int missingNumber(int[] nums) {
-        int n = nums.length;
-        HashSet<Integer> set = new HashSet<>();
+        int arraySum = 0;
+        int lengthSum = 0;
 
         for(int num : nums){
-            set.add(num);
+            arraySum += num;
         }
-        
-        for(int i=n; i>=0; i--){
-            if(!set.contains(i)){
-                return i;
-            }
+
+        for(int i=1; i<=nums.length; i++){
+            lengthSum += i;
         }
-        return 0;
+
+        return lengthSum - arraySum;
     }
 }
